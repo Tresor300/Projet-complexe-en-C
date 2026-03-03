@@ -1,7 +1,9 @@
 #include "consigne.h"
+#include <io.h>
 
 float consigne(float thermostatPrec_f)
 {
+
     // On initialise la valeur de retour avec la valeur précédente par défaut
     float thermostat_f = thermostatPrec_f; 
     FILE *fichier = NULL;
@@ -31,4 +33,6 @@ float consigne(float thermostatPrec_f)
     
     // On retourne la nouvelle consigne (ou l'ancienne si le fichier était illisible)
     return thermostat_f;
+
+
 }
