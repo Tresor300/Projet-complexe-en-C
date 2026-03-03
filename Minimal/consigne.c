@@ -34,5 +34,4 @@ float consigne(float thermostatPrec_f)
     // On retourne la nouvelle consigne (ou l'ancienne si le fichier était illisible)
     return thermostat_f;
 
-
 }

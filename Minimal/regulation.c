@@ -16,7 +16,7 @@
 
     for (int i = 0; i < nT; i++) {
         float t_interieure = tabT[i];
-        erreur = consigne - t_interieure; [2]
+        erreur = consigne - t_interieure; 
 
         if (regul == 1) { 
             // 1. REGULATION TOUT OU RIEN [1, 3]
@@ -28,18 +28,18 @@
         } 
         else if (regul == 2) {
             // 2. REGULATION PID [1, 3, 4]
-            float P = kp * erreur; [2]
+            float P = kp * erreur;
             float I = 0.0;
             float D = 0.0;
 
             // Au premier appel (i=0), I et D ne sont pas pris en compte [1]
             if (i > 0) {
-                somme_erreurs += erreur; [4]
-                I = ki * somme_erreurs; [5]
-                D = kd * (erreur - erreur_precedente); [5]
+                somme_erreurs += erreur; 
+                I = ki * somme_erreurs; 
+                D = kd * (erreur - erreur_precedente);
             }
 
-            cmd = P + I + D; [4]
+            cmd = P + I + D;
 
             // Loi de saturation linéaire : la commande doit rester entre 0% et 100% [1, 6]
             if (cmd > 100.0) cmd = 100.0;

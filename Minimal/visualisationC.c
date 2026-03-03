@@ -1,4 +1,4 @@
-#include <unistd.h>
+#include <io.h>
 #include <stdio.h>
 #include <math.h>
 #include "visualisationC.h"
@@ -41,9 +41,9 @@
         fclose(fichier);
     } 
    }
-   int main()
+   /*int main()
    {
       float puissance_f = 10.5;
       visualisationC(puissance_f);
       return 0;
-   }
+   }*/
