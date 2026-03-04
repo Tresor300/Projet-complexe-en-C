@@ -1,37 +1,40 @@
 #include "consigne.h"
-#include <io.h>
+#include <unistd.h>
+#include <stdio.h>
 
 float consigne(float thermostatPrec_f)
 {
-
     // On initialise la valeur de retour avec la valeur précédente par défaut
     float thermostat_f = thermostatPrec_f; 
     FILE *fichier = NULL;
 
-    // ÉTAPE 1 : Vérifier la présence du verrou
-    // La fonction access renvoie 0 si le fichier existe
-
-    if (access(".verrouConsigne", F_OK) == 0) //on verifi les droits ou  l'existence du fichier
+    // ÉTAPE 1 : Est-ce que Python est en train d'écrire la consigne ?
+    if (access(".verrouConsigne", F_OK) == 0) 
     {
-        // Le verrou est présent (l'IHM Python est en train d'écrire).
-        // On ne fait rien de plus et on renverra l'ancienne valeur.
+        // Le verrou est présent. On renvoie l'ancienne valeur (Page 18)
         return thermostatPrec_f; 
     }
 
-    // ÉTAPE 2 : Si pas de verrou, on ouvre le fichier contenant la consigne
+    // ÉTAPE 2 : JE METS MON CADENAS !
+    // Je crée le verrou pour empêcher Python d'écrire pendant que je lis
+    FILE *verrou = fopen(".verrouConsigne", "w");
+    if (verrou != NULL) {
+        fclose(verrou);
+    }
+
+    // ÉTAPE 3 : On ouvre le fichier contenant la consigne
     fichier = fopen("consigne.txt", "r");
 
-    // On s'assure que le fichier s'est bien ouvert avant de le lire
     if (fichier != NULL) {
-        
-        // ÉTAPE 3 : On lit le float (%f) et on le stocke à l'adresse de thermostat_f
+        // On lit le float (%f) et on le stocke
         fscanf(fichier, "%f", &thermostat_f);
-        
-        // ÉTAPE 4 : On ferme le fichier
         fclose(fichier);
     }
     
-    // On retourne la nouvelle consigne (ou l'ancienne si le fichier était illisible)
-    return thermostat_f;
+    // ÉTAPE 4 : J'ENLÈVE LE CADENAS !
+    // Python peut de nouveau écrire une nouvelle consigne
+    remove(".verrouConsigne");
 
+    // On retourne la nouvelle consigne
+    return thermostat_f;
 }
