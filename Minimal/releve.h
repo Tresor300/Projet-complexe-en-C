@@ -11,6 +11,6 @@
  * @param ftHandle : Handle de la connexion USB ouverte.
  * @return Une structure temp_t contenant les températures converties en °C.
  */
-temp_t releve(FT_Handle ftHandle);
+temp_t releve(FT_HANDLE ftHandle);
 
 #endif
