@@ -59,5 +59,59 @@ float regulationTest(int regul, float consigne, float* tabT, int nT) {
             if (cmd < 0.0) cmd = 0.0;
         }
     }
-    return cmd; 
+    return cmd;
+}
+// La VRAIE fonction de régulation pour ton simulateur
+float regulation(int regul, float csgn, float tempInt) {
+    // Les gains imposés par le cahier des charges (Page 19)
+    float kp = 1.1;
+    float ki = 0.2;
+    float kd = 0.15;
+    float deltaT = 10.0; // Le simulateur avance de 10s à chaque tour
+    
+    // VARIABLES STATIQUES : Le fameux "carnet de notes" qui ne s'efface pas !
+    static float integrale = 0.0; 
+    static float erreur_precedente = 0.0;
+    static int premier_tour = 1; 
+    
+    float erreur = csgn - tempInt;
+    float cmd = 0.0;
+
+    if (regul == 1) { 
+        // Mode 1 : Tout ou Rien (Page 6)
+        if (tempInt < csgn) {
+            cmd = 50.0;
+        } else {
+            cmd = 0.0;
+        }
+    } 
+    else if (regul == 2) { 
+        // Mode 2 : PID
+        float P = kp * erreur;
+        float I = 0.0;
+        float D = 0.0;
+
+        if (premier_tour == 1) {
+            // Page 19 : "les termes D et I du PID ne sont pas pris en compte à la toute première itération"
+            premier_tour = 0;
+        } else {
+            // Calcul de l'intégrale (on accumule l'erreur dans notre mémoire)
+            integrale = integrale + erreur * deltaT;
+            I = ki * integrale;
+            
+            // Calcul de la dérivée (la différence avec l'erreur du tour précédent)
+            D = kd * (erreur - erreur_precedente) / deltaT;
+        }
+        
+        cmd = P + I + D;
+        
+        // On sauvegarde l'erreur dans le carnet pour le prochain tour
+        erreur_precedente = erreur;
+    }
+
+    // Loi de saturation : la puissance doit rester entre 0 et 100% (Page 19)
+    if (cmd > 100.0) cmd = 100.0;
+    if (cmd < 0.0) cmd = 0.0;
+
+    return cmd;
 }

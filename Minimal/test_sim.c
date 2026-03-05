@@ -28,7 +28,11 @@ int main() {
 
         // B. Calcul de la régulation (mode 2 pour le PID) [8]
         // On utilise nT=1 pour calculer la puissance sur un seul échantillon à chaque tour
-        puiss_f = regulationTest(2, cons_f, &temperatures.interieure, 1);
+        //puiss_f = regulationTest(2, cons_f, &temperatures.interieure, 1);
+
+        
+        // On utilise la nouvelle fonction qui possède une mémoire !
+        puiss_f = regulation(2, cons_f, temperatures.interieure);
 
         // C. Mise à jour des données pour l'IHM Python (fichier data.txt) [9, 10]
         visualisationT(temperatures);
