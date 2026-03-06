@@ -4,7 +4,6 @@ void visualisationT(temp_t myTemp)
 {
    
 }*/
-//#include <io.h>
 #include <unistd.h>
 #include <stdio.h>
 #include "visualisationT.h"
