@@ -5,7 +5,7 @@ il lit les mesures envoyées par une carte électronique en USB, calcule la puis
 
 Le même code de régulation tourne aussi sur un **simulateur thermique**, ce qui permet de le valider avant de passer sur le matériel.
 
-> Projet du cycle ingénieur — ISEN Nantes · réalisé en binôme (Trésor Fowe Takam & Rahim)
+> Projet du cycle ingénieur — ISEN Nantes · réalisé en binôme (Trésor & Rahim)
 
 ---
 
